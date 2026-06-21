@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: #2E7D32;       /* Deep Forest Green */
+  --primary-hover: #1B5E20; /* Darker Forest Green */
+  --secondary: #4CAF50;     /* Vibrant Eco Green */
+  --secondary-hover: #388E3C;
+  --accent: #81C784;        /* Light Accent Green */
+  --accent-light: #E8F5E9;  /* Off-White Greenish Glow */
+  --bg-light: #F6F9F7;      /* Subtle Neutral Light Background */
+  --card-light: #FFFFFF;    /* Pure White Cards */
+  --text-dark: #1E293B;     /* Slate 800 for high readability */
+  --text-muted: #64748B;    /* Slate 500 */
+  --border-light: #E2E8F0;  /* Slate 200 */
+  
+  /* Priority badge colors */
+  --priority-low: #2E7D32;
+  --priority-medium: #EF6C00;
+  --priority-high: #C62828;
+}
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-bg-light: var(--bg-light);
+  --color-card-light: var(--card-light);
+  --color-text-dark: var(--text-dark);
+  --color-text-muted: var(--text-muted);
+  --color-border-light: var(--border-light);
+  
+  --font-display: 'Poppins', 'Inter', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  
+  --radius-card: 20px;
+  --radius-button: 14px;
+  --radius-section: 30px;
+  
+  --shadow-eco: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-bg-light text-text-dark transition-colors duration-300;
+  }
+
+  /* Dark theme — applied via .dark class on <html>, same pattern as reference */
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+/* ─── Dark theme ─────────────────────────────────────────────────────────── */
+/* Toggle .dark on <html> — mirrors the reference CarbonWise project approach */
+.dark {
+  /* Page & card surfaces — deep zinc blacks (Linear/Vercel inspired) */
+  --bg-light: #09090b;
+  --card-light: #18181b;
+  --accent-light: #052e16;
+
+  /* Text */
+  --text-dark: #fafafa;
+  --text-muted: #a1a1aa;
+
+  /* Borders */
+  --border-light: #27272a;
+
+  /* Brand greens go lighter in dark for contrast on dark surfaces */
+  --primary: #34d399;
+  --primary-hover: #6ee7b7;
+  --secondary: #2dd4bf;
+  --secondary-hover: #5eead4;
+  --accent: #6ee7b7;
+
+  /* Shadows deepen on dark */
+  --shadow-eco: 0 0 0 1px rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.48);
+
+  color-scheme: dark;
+}
+
+
+
+/* Glassmorphism HERO Section Panel */
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.glass-panel-dark {
+  background: rgba(24, 24, 27, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Rounded corners, soft shadows and interactive animations */
+.hover-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+}
+
+.hover-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Standard animation classes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar matching forest theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: #CBD5E1;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2D5040;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Accordion max-height transitions */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.accordion-content.open {
+  max-height: 400px;
+}
