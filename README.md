@@ -257,4 +257,3 @@ On first load, the app seeds 3 historical calculation entries and 5 default chal
 ## 📄 License
 
 This project is for personal/educational use.
->>>>>>> 1c058460d40b5f0ea1470b91f51450efe33539c8
